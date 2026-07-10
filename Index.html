@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anand Kumar — Frontend Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --paper: #f3f1ec;
+            --ink: #1b1f2a;
+            --ink-soft: #4a5062;
+            --blue: #2a4bd8;
+            --blue-soft: #e7ebfc;
+            --line: #d8d4c9;
+            --tab-bg: #e4e0d5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background: var(--blue);
+            color: white;
+        }
+
+        /* Browser chrome nav */
+        .chrome {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--tab-bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tabs {
+            display: flex;
+            align-items: flex-end;
+            padding: 10px 16px 0;
+            gap: 4px;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            color: var(--ink-soft);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .tab.active {
+            background: var(--paper);
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .addr-bar {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .addr-bar .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .addr-bar .dots span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .addr-bar .d1 {
+            background: #e2664f;
+        }
+
+        .addr-bar .d2 {
+            background: #e2b94f;
+        }
+
+        .addr-bar .d3 {
+            background: #5fbf6f;
+        }
+
+        .addr-pill {
+            flex: 1;
+            background: var(--paper);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+        }
+
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 90px 0 70px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--blue);
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5fbf6f;
+            box-shadow: 0 0 0 3px rgba(95, 191, 111, 0.2);
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 52px;
+            line-height: 1.08;
+            letter-spacing: -0.5px;
+            max-width: 640px;
+        }
+
+        h1 .hl {
+            color: var(--blue);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            margin-top: 20px;
+            font-size: 17px;
+            color: var(--ink-soft);
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 31, 42, 0.2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .btn-ghost:hover {
+            background: white;
+        }
+
+        /* Section shared */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .sec-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .about-text {
+            color: var(--ink-soft);
+            font-size: 15.5px;
+            max-width: 600px;
+        }
+
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 6px 12px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            border-radius: 6px;
+        }
+
+        /* Projects */
+        .project {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 20px;
+            padding: 22px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .project:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .p-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--ink-soft);
+            padding-top: 4px;
+        }
+
+        .p-title {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .p-desc {
+            color: var(--ink-soft);
+            font-size: 14.5px;
+            margin-bottom: 10px;
+        }
+
+        .p-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .p-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+            background: var(--tab-bg);
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        /* Contact */
+        .contact-card {
+            background: var(--ink);
+            color: var(--paper);
+            border-radius: 14px;
+            padding: 36px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-card h2 {
+            color: var(--paper);
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #b8bdcc;
+            font-size: 14px;
+            max-width: 340px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .contact-links a {
+            color: var(--paper);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(243, 241, 236, 0.3);
+            padding-bottom: 1px;
+            transition: border-color 0.15s;
+        }
+
+        .contact-links a:hover {
+            border-color: var(--paper);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--ink-soft);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .p-num {
+                display: none;
+            }
+
+            .contact-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-links {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chrome">
+        <div class="tabs">
+            <button class="tab active" data-target="hero">index.html</button>
+            <button class="tab" data-target="about">about.js</button>
+            <button class="tab" data-target="projects">projects.json</button>
+            <button class="tab" data-target="contact">contact.md</button>
+        </div>
+        <div class="addr-bar">
+            <div class="dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+            <div class="addr-pill">anandkumar.dev</div>
+        </div>
+    </div>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="eyebrow">AVAILABLE FOR FRONTEND INTERNSHIPS</div>
+            <h1>Anand Kumar builds interfaces that <span class="hl">feel considered</span>.</h1>
+            <p class="hero-sub">Frontend developer focused on clean, accessible UI — currently interning at CodeAlpha,
+                turning designs into responsive, production-ready code with HTML, CSS and JavaScript.</p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View projects →</a>
+                <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="sec-label">01 / ABOUT</div>
+            <h2>A little about how I work</h2>
+            <div class="about-grid">
+                <p class="about-text">
+                    I care about the small details that make a page feel right — spacing, motion, the moment a button
+                    responds to a click. I'm currently sharpening those instincts as a Frontend Development intern,
+                    building real components from scratch and learning how design decisions hold up in production.
+                </p>
+                <div class="stack-row">
+                    <span class="chip">HTML5</span>
+                    <span class="chip">CSS3</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">Responsive Design</span>
+                    <span class="chip">Git</span>
+                    <span class="chip">DOM APIs</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="sec-label">02 / SELECTED WORK</div>
+            <h2>Projects</h2>
+
+            <div class="project">
+                <div class="p-num">01</div>
+                <div>
+                    <div class="p-title">Sidecut — Music Player</div>
+                    <p class="p-desc">A vinyl-inspired audio player with playlist switching, scrubbing, and volume
+                        control, built with vanilla JavaScript and the HTML5 Audio API.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span
+                            class="p-tag">JS</span></div>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="p-num">02</div>
+                <div>
+                    <div class="p-title">Terminal Calculator</div>
+                    <p class="p-desc">A keyboard-friendly calculator styled like a developer terminal, supporting
+                        chained operations and live history.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span
+                            class="p-tag">JS</span></div>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="p-num">03</div>
+                <div>
+                    <div class="p-title">This Portfolio</div>
+                    <p class="p-desc">A browser-chrome themed personal site, navigated like open tabs — designed and
+                        built end-to-end during my internship.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span
+                            class="p-tag">JS</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="sec-label">03 / CONTACT</div>
+            <div class="contact-card">
+                <div>
+                    <h2>Let's build something.</h2>
+                    <p>Open to frontend internship and junior developer opportunities — reach out anytime.</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:anand123eng@gmail.com">anand123eng.@gmail.com</a>
+                    <a href="" target="_blank">github.com/anandkumar</a>
+                    <a href="https://www.linkedin.com/in/anand-kumar-0b5340306/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYQ0xUsZRStet51AbJX8MbA%3D%3D"
+                        target="_blank">linkedin.com/in/anandkumar</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Built by Anand Kumar — © 2026</footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const sections = ['hero', 'about', 'projects', 'contact'].map(id => document.getElementById(id));
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.getElementById(tab.dataset.target).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tabs.forEach(t => t.classList.toggle('active', t.dataset.target === entry.target.id));
+                }
+            });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+
+</html>
